@@ -1,0 +1,28 @@
+name: Build Vista.exe
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: npm run dist
+      - name: Upload Vista.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vista-Windows-exe
+          path: dist/Vista.exe
+      - name: Publish download
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.2
+          name: Vista.app 1.0.2
+          files: dist/Vista.exe

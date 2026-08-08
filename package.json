@@ -1,0 +1,17 @@
+{
+  "name": "vista",
+  "productName": "Vista.app",
+  "version": "1.0.1",
+  "description": "Vista.app - wallpaper studio",
+  "author": "Vista",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win portable" },
+  "devDependencies": { "electron": "^31.0.0", "electron-builder": "^24.13.3" },
+  "build": {
+    "appId": "com.vista.wallpaper",
+    "productName": "Vista.app",
+    "files": ["main.js", "preload.js", "index.html", "icon.ico"],
+    "win": { "target": "portable", "icon": "icon.ico" },
+    "portable": { "artifactName": "Vista.exe" }
+  }
+}
